@@ -1,0 +1,96 @@
+{
+  "source": "github:hinti176262/remix-of-remix-of-remix-of-remix-of-remix-of-nembo-feed-refresh-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start (Lovable template), single route src/routes/index.tsx, feed slide viewer",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "static assets",
+      "source": "public/downloads (17 JPEG), public background, favicon, src/assets/*.asset.json CDN pointers",
+      "outcome": "migrated; 11 CDN images re-uploaded to this project",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "records",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "auth identities",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "authorization",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "external providers",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "public endpoints, callbacks, webhooks",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schedules",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "secrets",
+      "source": "no environment variables",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "published site/domain of the source project unknown",
+      "outcome": "user decision",
+      "status": "pending",
+      "next_action": "publish this project when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "vitest suite in src/test, build, preview",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": null
+    }
+  ]
+}

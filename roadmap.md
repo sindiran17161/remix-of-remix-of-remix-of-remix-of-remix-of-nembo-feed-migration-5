@@ -1,0 +1,17 @@
+# Promo GGS Hair Studio
+- [x] Add slide 10: Nempo x GGS x Kalamuda promo, 30% off until 31 December 2026, four claim steps.
+- [x] Verify readability on desktop and mobile.
+- [x] Generate the high-resolution download image for slide 10.
+- [x] Add a test for the promo rule, run tests and commit.
+- [x] Replace the cartoon faces on slide 10 with funny cartoon versions of the two uploaded photos, refresh the download.
+- [x] Use the real faces from the two photos (not cartoon faces) for the sleigh riders on slide 10.
+- [x] Keep the two riders faces identical to the uploaded photos (no altered features).
+- [x] Paste the real photo faces onto the slide 10 riders so they match the photos exactly.
+- [x] Give slide 10 a different composition from the other slides: text on the left, image on the right.
+- [x] Refresh the slide 10 download image, run tests, commit.
+- [x] Slide 10: use the sleigh image as the full background instead of plain red; keep text left, people right.
+
+# Daftar treatment GGS (tanpa harga)
+- [x] Add slides 11-16 listing GGS Beauty and Barber treatments by category, with no prices.
+- [x] Check readability, generate download images, test, commit.
+- [x] Slide 17 (closing): how to use the GGS promo, from www.nempogarut.com/promo-ggs-beauty; check, download image, test, commit.
