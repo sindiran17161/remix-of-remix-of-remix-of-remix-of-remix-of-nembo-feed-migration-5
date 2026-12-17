@@ -1478,7 +1478,24 @@
   }
   .feed-promo-book-code small { font-family: var(--font-brand); font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
   .feed-promo-book-code strong { font-size: calc(40 * var(--u)); letter-spacing: 0.08em; line-height: 1; color: var(--promo-red); }
-  .feed-promo-book-steps { display: grid; gap: calc(16 * var(--u)); padding-top: calc(18 * var(--u)) !important; border-top: calc(2.5 * var(--u)) solid var(--promo-gold); }
+  .feed-promo-book-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(318 * var(--u));
+    align-items: center;
+    gap: calc(28 * var(--u));
+    padding-top: calc(22 * var(--u));
+    border-top: calc(2.5 * var(--u)) solid var(--promo-gold);
+  }
+  .feed-promo-book-steps { display: grid; gap: calc(18 * var(--u)); }
+  .feed-promo-book-shot {
+    margin: 0;
+    padding: calc(9 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background: var(--promo-red-deep);
+    box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) color-mix(in oklab, var(--promo-red-deep) 40%, transparent);
+    transform: rotate(2deg);
+  }
+  .feed-promo-book-shot img { display: block; width: 100%; height: auto; border-radius: calc(18 * var(--u)); }
   .feed-promo-book-steps li { display: grid; grid-template-columns: calc(58 * var(--u)) minmax(0, 1fr); gap: calc(18 * var(--u)); align-items: center; }
   .feed-promo-book-steps .feed-promo-step-text strong { font-size: calc(32 * var(--u)); }
   .feed-promo-book-steps .feed-promo-step-text span { font-size: calc(23 * var(--u)); }

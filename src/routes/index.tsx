@@ -39,6 +39,7 @@ import backgroundAsset from "@/assets/nempo-tahun-baru-bg.jpg.asset.json";
 import logoAsset from "@/assets/nempo-logo.png.asset.json";
 import registrationBackgroundAsset from "@/assets/nempo-pendaftaran-bg.jpg.asset.json";
 import promoBackgroundAsset from "@/assets/nempo-ggs-promo-wajah-cewek-bg.jpg.asset.json";
+import promoPageAsset from "@/assets/nempo-promo-ggs-halaman.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
 const TITLE = "Tahun Baruan, Kamu ke Mana? — Nempo.id";
@@ -886,17 +887,22 @@ function BookingSlide({ number }: { number: number }) {
               <strong>{ggsBooking.code}</strong>
             </p>
           </div>
-          <ol className="feed-promo-book-steps">
-            {ggsBooking.steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="feed-promo-step-number">{index + 1}</span>
-                <span className="feed-promo-step-text">
-                  <strong>{step.title}</strong>
-                  <span>{step.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <div className="feed-promo-book-guide">
+            <ol className="feed-promo-book-steps">
+              {ggsBooking.steps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="feed-promo-step-number">{index + 1}</span>
+                  <span className="feed-promo-step-text">
+                    <strong>{step.title}</strong>
+                    <span>{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <figure className="feed-promo-book-shot">
+              <img src={promoPageAsset.url} alt="Tampilan halaman Promo Nataru GGS di nempogarut.com" width={1334} height={1407} decoding="async" />
+            </figure>
+          </div>
           <a className="feed-promo-book-link" href={ggsBooking.url} target="_blank" rel="noreferrer">
             <small>Pesan di</small>
             {ggsBooking.site}
