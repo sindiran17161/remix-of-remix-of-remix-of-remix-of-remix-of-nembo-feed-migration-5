@@ -20,3 +20,8 @@
 - [x] Buat 6 gambar meme bertema Natal dari foto kiriman.
 - [x] Slide 18-23: meme promo dengan harga jadi setelah diskon 30%.
 - [x] Periksa tampilan, buat gambar unduhan, uji, simpan.
+
+# Susunan teks meme (slide 18-23)
+- [x] Kalimat lucu di balon ucapan dekat wajah, harga di stiker bulat di pojok.
+- [x] Kepala dan kaki slide meme sama dengan slide lain.
+- [x] Periksa tampilan, perbarui gambar unduhan, uji, simpan.

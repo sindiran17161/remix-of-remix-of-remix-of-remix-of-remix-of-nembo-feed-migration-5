@@ -421,16 +421,16 @@ export const ggsBooking = {
   ],
 };
 
-/* Slides 18-23: Christmas meme posters for the GGS campaign. Prices are the final price after the 30% discount. */
-type MemeSlideData = { name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
+/* Slides 18-23: Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
+type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
 
 export const ggsMemes: MemeSlideData[] = [
-  { name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
-  { name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
-  { name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
-  { name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun, ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
-  { name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
-  { name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
+  { id: "kado", tail: "down", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
+  { id: "nail-art", tail: "down", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
+  { id: "creambath", tail: "down", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
+  { id: "massage", tail: "down", name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun,", "ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
+  { id: "lulur-masker", tail: "down", name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu", "kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
+  { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
 ];
 
 function WhatsAppIcon() {
@@ -942,31 +942,31 @@ function BookingSlide({ number }: { number: number }) {
 }
 
 function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) {
+  const only = slide.offers.length === 1 ? slide.offers[0] : undefined;
   return (
     <article className="feed-frame" aria-label={`Slide ${number}: Meme promo GGS, ${slide.name}`}>
-      <div className="feed-slide feed-meme">
+      <div className="feed-slide feed-meme" data-meme={slide.id}>
         <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
-        <p className="feed-meme-brand">
-          <img src={logoAsset.url} alt="Logo Nempo.id" width={336} height={336} />
-          {brand.name} × GGS
-        </p>
-        <div className="feed-meme-copy" data-offers={slide.offers.length}>
-          <p className="feed-meme-headline">{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
-          {slide.offers.length === 0 ? (
-            <p className="feed-meme-big">Diskon {ggsBooking.discount}%</p>
+        <SlideHeader chip={`Promo GGS · Diskon ${ggsBooking.discount}%`} />
+        <p className="feed-meme-bubble" data-tail={slide.tail}>{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
+        <div className="feed-meme-price" data-offers={slide.offers.length}>
+          {only ? (
+            <p className="feed-meme-solo"><small>{only.name}</small> <strong>{only.price / 1000} <em>ribu</em></strong></p>
+          ) : slide.offers.length === 0 ? (
+            <p className="feed-meme-solo"><small>Diskon</small> <strong>{ggsBooking.discount}%</strong></p>
           ) : (
-            <ul className="feed-meme-offers">
+            <ul className="feed-meme-rows">
               {slide.offers.map((offer) => (
                 <li key={offer.name}>
                   <span>{offer.name}</span>
-                  <strong>{offer.price / 1000} ribu{slide.offers.length === 1 ? " aja" : ""}</strong>
+                  <strong>{offer.price / 1000} ribu</strong>
                 </li>
               ))}
             </ul>
           )}
           <p className="feed-meme-sticker">{slide.sticker}</p>
-          <p className="feed-meme-note">Sudah diskon {ggsBooking.discount}% · Kode {ggsBooking.code} · s.d. {ggsPromo.until}</p>
         </div>
+        <p className="feed-meme-note">Sudah diskon {ggsBooking.discount}% · Kode {ggsBooking.code} · s.d. {ggsPromo.until}</p>
         <SlideFooter />
       </div>
     </article>

@@ -1518,69 +1518,127 @@
   .feed-promo-book-contacts strong { font-family: var(--font-display, inherit); font-size: calc(28 * var(--u)); }
   .feed-promo-book-contacts strong small { font-family: var(--font-brand); font-size: calc(19 * var(--u)); font-weight: 600; }
 
-  /* Meme posters (GGS Christmas campaign): full-bleed photo, chunky copy at the bottom left. Scoped to .feed-meme-*. */
+  /* Meme posters (GGS Christmas campaign): full-bleed photo, shared header and footer, comic speech bubble by the face, round price sticker in a corner. Scoped to .feed-meme-*. */
+  .feed-meme { --ink: color-mix(in oklab, var(--promo-red-deep) 30%, black); }
   .feed-meme-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .feed-meme::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, color-mix(in oklab, var(--promo-red-deep) 92%, black) 6%, color-mix(in oklab, var(--promo-red-deep) 55%, transparent) 30%, transparent 52%);
+    background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--ink) 72%, transparent), transparent 17%),
+      linear-gradient(to top, color-mix(in oklab, var(--promo-red-deep) 94%, black) 5%, color-mix(in oklab, var(--promo-red-deep) 55%, transparent) 15%, transparent 24%);
   }
   .feed-meme > :not(.feed-meme-art) { z-index: 1; }
-  .feed-meme-brand {
+  .feed-meme p, .feed-meme ul { margin: 0; padding: 0; list-style: none; }
+
+  .feed-meme-bubble {
     position: absolute;
-    top: calc(40 * var(--u));
-    left: calc(40 * var(--u));
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: calc(14 * var(--u));
-    padding: calc(8 * var(--u)) calc(22 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--promo-red-deep) 85%, transparent);
-    border: calc(2 * var(--u)) solid var(--promo-gold);
-    color: var(--promo-cream);
-    font-family: var(--font-brand);
-    font-size: calc(20 * var(--u));
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    line-height: 1;
-  }
-  .feed-meme-brand img { width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 999px; object-fit: cover; }
-  .feed-meme-copy {
-    position: absolute;
-    left: calc(60 * var(--u));
-    right: calc(60 * var(--u));
-    bottom: calc(150 * var(--u));
     display: grid;
-    justify-items: start;
-    gap: calc(10 * var(--u));
-    color: var(--promo-cream);
-    text-align: left;
+    justify-items: center;
+    padding: calc(22 * var(--u)) calc(34 * var(--u)) calc(24 * var(--u)) !important;
+    border-radius: calc(46 * var(--u));
+    background: white;
+    border: calc(5 * var(--u)) solid var(--ink);
+    color: var(--ink);
+    font-size: calc(44 * var(--u));
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
     text-transform: uppercase;
-    --shadow: 0 calc(5 * var(--u)) 0 color-mix(in oklab, var(--promo-red-deep) 80%, black), 0 calc(10 * var(--u)) calc(26 * var(--u)) color-mix(in oklab, black 55%, transparent);
+    white-space: nowrap;
+    transform: rotate(var(--tilt, -3deg));
+    filter: drop-shadow(calc(7 * var(--u)) calc(9 * var(--u)) 0 color-mix(in oklab, var(--ink) 85%, transparent));
   }
-  .feed-meme-copy p, .feed-meme-copy ul { margin: 0; padding: 0; list-style: none; }
-  .feed-meme-headline { display: grid; font-size: calc(50 * var(--u)); font-weight: 700; line-height: 1.05; text-shadow: var(--shadow); }
-  .feed-meme-big { font-size: calc(150 * var(--u)); font-weight: 700; line-height: 0.95; color: var(--promo-gold); text-shadow: var(--shadow); }
-  .feed-meme-offers { display: grid; gap: calc(4 * var(--u)); font-weight: 700; line-height: 1; text-shadow: var(--shadow); }
-  .feed-meme-offers li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(22 * var(--u)); font-size: calc(62 * var(--u)); }
-  .feed-meme-offers strong { color: var(--promo-gold); font-weight: 700; }
-  .feed-meme-copy[data-offers="1"] .feed-meme-offers li { display: grid; font-size: calc(128 * var(--u)); line-height: 0.95; }
-  .feed-meme-copy[data-offers="2"] .feed-meme-offers li { font-size: calc(78 * var(--u)); }
+  /* Tail: a rotated square peeking out of the bubble edge; --tail-x places it along that edge. */
+  .feed-meme-bubble::after {
+    content: "";
+    position: absolute;
+    left: var(--tail-x, 50%);
+    bottom: calc(-23 * var(--u));
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
+    background: white;
+    border: calc(5 * var(--u)) solid var(--ink);
+    border-top-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(45deg) skew(var(--tail-skew, 14deg), var(--tail-skew, 14deg));
+  }
+  .feed-meme-bubble[data-tail="up"]::after {
+    bottom: auto;
+    top: calc(-23 * var(--u));
+    border-color: var(--ink) transparent transparent var(--ink);
+  }
+  [data-meme="kado"] .feed-meme-bubble { top: calc(205 * var(--u)); right: calc(34 * var(--u)); font-size: calc(38 * var(--u)); --tilt: 3deg; --tail-x: 12%; }
+  [data-meme="nail-art"] .feed-meme-bubble { top: calc(215 * var(--u)); left: calc(38 * var(--u)); --tail-x: 68%; }
+  [data-meme="creambath"] .feed-meme-bubble { top: calc(215 * var(--u)); right: calc(30 * var(--u)); font-size: calc(40 * var(--u)); --tilt: 3deg; --tail-x: 14%; }
+  [data-meme="massage"] .feed-meme-bubble { top: calc(215 * var(--u)); right: calc(34 * var(--u)); font-size: calc(40 * var(--u)); --tilt: 3deg; --tail-x: 12%; }
+  [data-meme="lulur-masker"] .feed-meme-bubble { top: calc(260 * var(--u)); left: calc(36 * var(--u)); --tail-x: 70%; }
+  [data-meme="waxing"] .feed-meme-bubble { top: calc(900 * var(--u)); left: calc(44 * var(--u)); --tail-x: 68%; }
+
+  .feed-meme-price {
+    position: absolute;
+    right: calc(44 * var(--u));
+    bottom: calc(236 * var(--u));
+    width: calc(350 * var(--u));
+    aspect-ratio: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    border-radius: 999px;
+    background: radial-gradient(circle at 32% 26%, var(--promo-gold), var(--promo-gold-deep));
+    border: calc(7 * var(--u)) solid var(--promo-cream);
+    box-shadow: 0 0 0 calc(7 * var(--u)) var(--promo-red), 0 calc(16 * var(--u)) calc(34 * var(--u)) color-mix(in oklab, black 50%, transparent);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(7deg);
+  }
+  .feed-meme-price[data-offers="2"] { width: calc(390 * var(--u)); }
+  .feed-meme-price[data-offers="3"] { width: calc(440 * var(--u)); }
+  [data-meme="lulur-masker"] .feed-meme-price { right: auto; left: calc(44 * var(--u)); transform: rotate(-7deg); }
+  .feed-meme-solo { display: grid; justify-items: center; gap: calc(2 * var(--u)); padding-bottom: calc(18 * var(--u)) !important; }
+  .feed-meme-solo small { max-width: calc(280 * var(--u)); font-size: calc(40 * var(--u)); }
+  .feed-meme-solo strong { display: grid; justify-items: center; font-size: calc(150 * var(--u)); font-weight: 700; line-height: 0.86; color: var(--promo-red); }
+  .feed-meme-solo em { font-size: calc(56 * var(--u)); font-style: normal; line-height: 1; }
+  .feed-meme-rows { display: grid; gap: calc(12 * var(--u)); padding-bottom: calc(20 * var(--u)) !important; }
+  .feed-meme-rows li { display: grid; justify-items: center; gap: calc(2 * var(--u)); font-size: calc(30 * var(--u)); }
+  .feed-meme-rows strong { font-size: calc(62 * var(--u)); font-weight: 700; color: var(--promo-red); }
+  .feed-meme-price[data-offers="3"] .feed-meme-rows { gap: calc(8 * var(--u)); }
+  .feed-meme-price[data-offers="3"] .feed-meme-rows li { font-size: calc(26 * var(--u)); }
+  .feed-meme-price[data-offers="3"] .feed-meme-rows strong { font-size: calc(50 * var(--u)); }
   .feed-meme-sticker {
-    margin-top: calc(10 * var(--u)) !important;
-    padding: calc(6 * var(--u)) calc(24 * var(--u)) calc(12 * var(--u));
+    position: absolute;
+    left: 50%;
+    bottom: calc(-22 * var(--u));
+    padding: 0 calc(22 * var(--u)) calc(8 * var(--u)) !important;
     border-radius: calc(14 * var(--u));
     background: var(--promo-cream);
-    border: calc(3 * var(--u)) solid var(--promo-gold);
+    border: calc(3 * var(--u)) solid var(--promo-red);
     color: var(--promo-red);
     font-family: var(--font-script);
-    font-size: calc(52 * var(--u));
-    line-height: 1.1;
+    font-size: calc(38 * var(--u));
+    font-weight: 400;
+    line-height: 1.3;
     text-transform: none;
-    transform: rotate(-4deg);
-    box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) color-mix(in oklab, black 40%, transparent);
+    white-space: nowrap;
+    transform: translateX(-50%) rotate(-9deg);
+    box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) color-mix(in oklab, black 40%, transparent);
   }
-  .feed-meme-note { margin-top: calc(12 * var(--u)) !important; font-family: var(--font-brand); font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; }
+  .feed-meme-note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(150 * var(--u));
+    color: var(--promo-cream);
+    font-family: var(--font-brand);
+    font-size: calc(23 * var(--u));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
 }
