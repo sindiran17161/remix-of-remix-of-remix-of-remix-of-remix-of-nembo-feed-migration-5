@@ -440,7 +440,7 @@ export const ggsMemes: MemeSlideData[] = [
 
 /* Slide 26 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
 export const ggsAsk = {
-  chip: "Slide Selanjutnya",
+  chip: `Promo GGS · Diskon ${ggsBooking.discount}%`,
   image: memeAskAsset.url,
   alt: "Naik motor sambil rambutnya dicatok, pakai baju Pinokio",
   title: ["Kalian mau", "treatment apa?"],

@@ -40,3 +40,6 @@
 
 # Kostum meme dicampur
 - [x] Slide 19, 21, 22, 24, 25: kostum diganti (kurcaci, hiasan pohon Natal, Pinokio, malaikat, manusia salju); keterangan foto dan gambar unduhan diperbarui.
+
+# Label atas slide ajakan
+- [x] Ganti tulisan "Slide Selanjutnya" di kanan atas slide 26.
