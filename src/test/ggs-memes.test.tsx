@@ -1,0 +1,18 @@
+import { describe, expect, it } from "vitest";
+import { ggsMemes } from "@/routes/index";
+
+describe("GGS Christmas meme slides", () => {
+  it("shows the final prices after the 30% discount", () => {
+    const prices = Object.fromEntries(ggsMemes.flatMap((slide) => slide.offers.map((offer) => [offer.name.toLowerCase(), offer.price])));
+    expect(prices).toEqual({
+      "nail art": 35000,
+      massage: 63000,
+      creambath: 56000,
+      menipedi: 84000,
+      "waxing ketiak": 35000,
+      "lulur scrub badan": 56000,
+      "masker badan": 42000,
+      "lulur + masker": 84000,
+    });
+  });
+});

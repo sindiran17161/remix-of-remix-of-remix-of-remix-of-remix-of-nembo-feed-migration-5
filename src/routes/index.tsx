@@ -40,6 +40,12 @@ import logoAsset from "@/assets/nempo-logo.png.asset.json";
 import registrationBackgroundAsset from "@/assets/nempo-pendaftaran-bg.jpg.asset.json";
 import promoBackgroundAsset from "@/assets/nempo-ggs-promo-wajah-cewek-bg.jpg.asset.json";
 import promoPageAsset from "@/assets/nempo-promo-ggs-halaman.jpg.asset.json";
+import memeGiftAsset from "@/assets/nempo-ggs-meme-kado.jpg.asset.json";
+import memeNailAsset from "@/assets/nempo-ggs-meme-nail-art.jpg.asset.json";
+import memeCreambathAsset from "@/assets/nempo-ggs-meme-creambath.jpg.asset.json";
+import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
+import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
+import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
 const TITLE = "Tahun Baruan, Kamu ke Mana? — Nempo.id";
@@ -414,6 +420,18 @@ export const ggsBooking = {
     { name: "GGS Barber", kind: "Barber Shop", instagram: "@hairstudio.ggs.grt", whatsapp: "0813-3335-9200" },
   ],
 };
+
+/* Slides 18-23: Christmas meme posters for the GGS campaign. Prices are the final price after the 30% discount. */
+type MemeSlideData = { name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
+
+export const ggsMemes: MemeSlideData[] = [
+  { name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
+  { name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
+  { name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
+  { name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun, ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
+  { name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
+  { name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
+];
 
 function WhatsAppIcon() {
   return (
@@ -923,6 +941,40 @@ function BookingSlide({ number }: { number: number }) {
   );
 }
 
+function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) {
+  return (
+    <article className="feed-frame" aria-label={`Slide ${number}: Meme promo GGS, ${slide.name}`}>
+      <div className="feed-slide feed-meme">
+        <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
+        <p className="feed-meme-brand">
+          <img src={logoAsset.url} alt="Logo Nempo.id" width={336} height={336} />
+          {brand.name} × GGS
+        </p>
+        <div className="feed-meme-copy" data-offers={slide.offers.length}>
+          <p className="feed-meme-headline">{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
+          {slide.offers.length === 0 ? (
+            <p className="feed-meme-big">Diskon {ggsBooking.discount}%</p>
+          ) : (
+            <ul className="feed-meme-offers">
+              {slide.offers.map((offer) => (
+                <li key={offer.name}>
+                  <span>{offer.name}</span>
+                  <strong>{offer.price / 1000} ribu{slide.offers.length === 1 ? " aja" : ""}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="feed-meme-sticker">{slide.sticker}</p>
+          <p className="feed-meme-note">Sudah diskon {ggsBooking.discount}% · Kode {ggsBooking.code} · s.d. {ggsPromo.until}</p>
+        </div>
+        <SlideFooter />
+      </div>
+    </article>
+  );
+}
+
+const MEME_FIRST_SLIDE = TREATMENT_FIRST_SLIDE + ggsTreatments.length + 1;
+
 const deck = [
   { title: "Tahun Baruan, Kamu ke Mana?", content: <NewYearSlide /> },
   { title: "Open Recruitment", content: <RecruitmentSlide /> },
@@ -937,6 +989,10 @@ const deck = [
     content: <TreatmentSlide slide={slide} number={TREATMENT_FIRST_SLIDE + index} />,
   })),
   { title: "Cara Pakai Promo GGS", content: <BookingSlide number={TREATMENT_FIRST_SLIDE + ggsTreatments.length} /> },
+  ...ggsMemes.map((slide, index) => ({
+    title: `Meme GGS: ${slide.name}`,
+    content: <MemeSlide slide={slide} number={MEME_FIRST_SLIDE + index} />,
+  })),
 ];
 
 function FeedPage() {

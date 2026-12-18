@@ -15,3 +15,8 @@
 - [x] Add slides 11-16 listing GGS Beauty and Barber treatments by category, with no prices.
 - [x] Check readability, generate download images, test, commit.
 - [x] Slide 17 (closing): how to use the GGS promo, from www.nempogarut.com/promo-ggs-beauty; check, download image, test, commit.
+
+# Meme Natal GGS (wajah meme viral, tidak diubah)
+- [x] Buat 6 gambar meme bertema Natal dari foto kiriman.
+- [x] Slide 18-23: meme promo dengan harga jadi setelah diskon 30%.
+- [x] Periksa tampilan, buat gambar unduhan, uji, simpan.
