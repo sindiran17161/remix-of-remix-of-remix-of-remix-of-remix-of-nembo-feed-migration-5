@@ -1,11 +1,11 @@
 {
-  "asset_id": "00207805-d0e4-4ed7-b2aa-6fc27316fa6d",
-  "content_type": "image/jpeg",
-  "created_at": "2026-12-18T16:42:40Z",
-  "original_filename": "nempo-ggs-meme-creambath.jpg",
+  "version": 1,
+  "asset_id": "3bf4108e-c3c6-4810-9dc1-2c4a79ec0bce",
   "project_id": "93b9eca0-2dd6-476e-99b6-6ca124e90fae",
-  "r2_key": "a/v1/93b9eca0-2dd6-476e-99b6-6ca124e90fae/00207805-d0e4-4ed7-b2aa-6fc27316fa6d/nempo-ggs-meme-creambath.jpg",
-  "size": 412048,
-  "url": "/__l5e/assets-v1/00207805-d0e4-4ed7-b2aa-6fc27316fa6d/nempo-ggs-meme-creambath.jpg",
-  "version": 1
+  "url": "/__l5e/assets-v1/3bf4108e-c3c6-4810-9dc1-2c4a79ec0bce/nempo-ggs-meme-creambath.jpg",
+  "r2_key": "a/v1/93b9eca0-2dd6-476e-99b6-6ca124e90fae/3bf4108e-c3c6-4810-9dc1-2c4a79ec0bce/nempo-ggs-meme-creambath.jpg",
+  "original_filename": "nempo-ggs-meme-creambath.jpg",
+  "size": 472315,
+  "content_type": "image/jpeg",
+  "created_at": "2026-12-18T20:06:16Z"
 }
