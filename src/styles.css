@@ -1569,11 +1569,12 @@
     top: calc(-23 * var(--u));
     border-color: var(--ink) transparent transparent var(--ink);
   }
-  [data-meme="kado"] .feed-meme-bubble { top: calc(205 * var(--u)); right: calc(34 * var(--u)); font-size: calc(38 * var(--u)); --tilt: 3deg; --tail-x: 12%; }
-  [data-meme="nail-art"] .feed-meme-bubble { top: calc(215 * var(--u)); left: calc(38 * var(--u)); --tail-x: 68%; }
-  [data-meme="creambath"] .feed-meme-bubble { top: calc(215 * var(--u)); right: calc(30 * var(--u)); font-size: calc(40 * var(--u)); --tilt: 3deg; --tail-x: 14%; }
-  [data-meme="massage"] .feed-meme-bubble { top: calc(215 * var(--u)); right: calc(34 * var(--u)); font-size: calc(40 * var(--u)); --tilt: 3deg; --tail-x: 12%; }
-  [data-meme="lulur-masker"] .feed-meme-bubble { top: calc(260 * var(--u)); left: calc(36 * var(--u)); --tail-x: 70%; }
+  /* Bubbles sit in the lower third beside the price sticker, tail pointing up at the face, so the header zone stays clear. */
+  [data-meme="kado"] .feed-meme-bubble { top: calc(930 * var(--u)); left: calc(40 * var(--u)); font-size: calc(38 * var(--u)); --tail-x: 62%; }
+  [data-meme="nail-art"] .feed-meme-bubble { top: calc(985 * var(--u)); left: calc(44 * var(--u)); --tail-x: 66%; }
+  [data-meme="creambath"] .feed-meme-bubble { top: calc(985 * var(--u)); left: calc(40 * var(--u)); font-size: calc(40 * var(--u)); --tail-x: 68%; }
+  [data-meme="massage"] .feed-meme-bubble { top: calc(930 * var(--u)); left: calc(40 * var(--u)); font-size: calc(40 * var(--u)); --tail-x: 66%; }
+  [data-meme="lulur-masker"] .feed-meme-bubble { top: calc(985 * var(--u)); right: calc(44 * var(--u)); --tilt: 3deg; --tail-x: 22%; }
   [data-meme="waxing"] .feed-meme-bubble { top: calc(900 * var(--u)); left: calc(44 * var(--u)); --tail-x: 68%; }
 
   .feed-meme-price {

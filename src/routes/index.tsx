@@ -425,11 +425,11 @@ export const ggsBooking = {
 type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
 
 export const ggsMemes: MemeSlideData[] = [
-  { id: "kado", tail: "down", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
-  { id: "nail-art", tail: "down", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
-  { id: "creambath", tail: "down", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
-  { id: "massage", tail: "down", name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun,", "ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
-  { id: "lulur-masker", tail: "down", name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu", "kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
+  { id: "kado", tail: "up", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
+  { id: "nail-art", tail: "up", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
+  { id: "creambath", tail: "up", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
+  { id: "massage", tail: "up", name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun,", "ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
+  { id: "lulur-masker", tail: "up", name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu", "kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
 ];
 
