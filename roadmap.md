@@ -37,3 +37,6 @@
 
 # Sampul meme bahasa Sunda
 - [x] Sampul meme (bahasa Sunda, slide 18): bau badan/bau rambut akhir tahun; ketemu pacar, keluarga, teman harus wangi; ketemu mantan biar nyesel.
+
+# Kostum meme dicampur
+- [x] Slide 19, 21, 22, 24, 25: kostum diganti (kurcaci, hiasan pohon Natal, Pinokio, malaikat, manusia salju); keterangan foto dan gambar unduhan diperbarui.
