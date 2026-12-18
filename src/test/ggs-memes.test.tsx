@@ -16,4 +16,8 @@ describe("GGS Christmas meme slides", () => {
       "totok wajah + masker": 45500,
     });
   });
+
+  it("names the three collaborators on the cover", () => {
+    expect(ggsMemes[0]?.collab?.join(" x ")).toBe("Nempo x GGS x Kala Muda");
+  });
 });

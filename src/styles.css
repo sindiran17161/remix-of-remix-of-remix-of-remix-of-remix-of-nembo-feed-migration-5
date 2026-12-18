@@ -1635,6 +1635,28 @@
     transform: translateX(-50%) rotate(-9deg);
     box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) color-mix(in oklab, black 40%, transparent);
   }
+  /* Collaboration line on the cover: cream ribbon under the header chip. */
+  .feed-meme-collab {
+    position: absolute;
+    top: calc(196 * var(--u));
+    right: calc(60 * var(--u));
+    display: flex;
+    align-items: baseline;
+    padding: calc(10 * var(--u)) calc(30 * var(--u)) calc(12 * var(--u)) !important;
+    border-radius: calc(18 * var(--u));
+    background: var(--promo-cream);
+    border: calc(4 * var(--u)) solid var(--promo-red);
+    box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) color-mix(in oklab, black 40%, transparent);
+    color: var(--promo-red-deep);
+    font-size: calc(40 * var(--u));
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(2deg);
+  }
+  .feed-meme-collab span { display: flex; align-items: baseline; }
+  .feed-meme-collab i { margin: 0 calc(14 * var(--u)); font-family: var(--font-brand); font-size: calc(26 * var(--u)); font-style: normal; font-weight: 700; text-transform: lowercase; color: var(--promo-gold-deep); }
   .feed-meme-note {
     position: absolute;
     left: 50%;

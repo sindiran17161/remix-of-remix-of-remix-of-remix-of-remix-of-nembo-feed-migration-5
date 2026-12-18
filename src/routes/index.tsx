@@ -425,10 +425,10 @@ export const ggsBooking = {
 };
 
 /* Slides 18-25 (18 is the Sundanese cover): Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
-type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string };
+type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string; collab?: string[] };
 
 export const ggsMemes: MemeSlideData[] = [
-  { id: "sampul", tail: "up", name: "Sampul: Akhir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Kaget mencium bau ketiak dan rambut sendiri di pesta akhir tahun, tamu lain menutup hidung", headline: ["Akhir taun ulah", "bau kélék, bau buuk!"], offers: [], sticker: "Mantan sina kaduhung!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit" },
+  { id: "sampul", tail: "up", name: "Sampul: Akhir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Kaget mencium bau ketiak dan rambut sendiri di pesta akhir tahun, tamu lain menutup hidung", headline: ["Akhir taun ulah", "bau kélék, bau buuk!"], offers: [], sticker: "Mantan sina kaduhung!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit", collab: ["Nempo", "GGS", "Kala Muda"] },
   { id: "kado", tail: "up", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
   { id: "nail-art", tail: "up", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "creambath", tail: "up", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
@@ -967,6 +967,11 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
         <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
         <img className="feed-meme-band" data-edge="top" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
         <SlideHeader chip={`Promo GGS · Diskon ${ggsBooking.discount}%`} />
+        {slide.collab ? (
+          <p className="feed-meme-collab" aria-label={slide.collab.join(" x ")}>
+            {slide.collab.map((partner, index) => <span key={partner}>{index > 0 ? <i aria-hidden="true">x</i> : null}{partner}</span>)}
+          </p>
+        ) : null}
         <p className="feed-meme-bubble" data-tail={slide.tail}>{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
         <div className="feed-meme-price" data-offers={slide.offers.length}>
           {only ? (
