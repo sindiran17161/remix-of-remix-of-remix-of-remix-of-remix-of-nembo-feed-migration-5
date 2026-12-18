@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ggsAsk, ggsMemes } from "@/routes/index";
+import { ggsAsk } from "@/routes/index";
 
 describe("GGS ask slide", () => {
   it("asks which treatment and points to the website", () => {
@@ -7,8 +7,7 @@ describe("GGS ask slide", () => {
     expect(ggsAsk.site).toBe("www.nempogarut.com");
   });
 
-  it("only offers treatments that are in the promo price list", () => {
-    const priced = ggsMemes.flatMap((slide) => slide.offers.map((offer) => offer.name.toLowerCase()));
-    expect(ggsAsk.options.map((option) => option.toLowerCase()).sort()).toEqual([...priced].sort());
+  it("does not list treatment choices", () => {
+    expect(ggsAsk).not.toHaveProperty("options");
   });
 });

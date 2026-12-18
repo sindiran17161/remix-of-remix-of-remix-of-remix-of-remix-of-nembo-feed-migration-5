@@ -46,6 +46,7 @@ import memeCreambathAsset from "@/assets/nempo-ggs-meme-creambath.jpg.asset.json
 import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
 import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
 import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
+import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
 const TITLE = "Tahun Baruan, Kamu ke Mana? — Nempo.id";
@@ -433,14 +434,14 @@ export const ggsMemes: MemeSlideData[] = [
   { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
 ];
 
-/* Slide 24 (ajakan): tanya treatment pilihan pengikut, arahkan ke situs. Pilihan diambil dari daftar harga promo. */
+/* Slide 24 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
 export const ggsAsk = {
   chip: "Slide Selanjutnya",
-  tag: "Tulis di kolom komentar",
+  image: memeAskAsset.url,
+  alt: "Naik motor sambil rambutnya dicatok, pakai baju Pinokio",
   title: ["Kalian mau", "treatment apa?"],
-  lead: "Pilih satu, tulis di komentar. Yang paling banyak diminta kami bahas di slide berikutnya.",
-  options: ["Nail Art", "Menipedi", "Creambath", "Massage", "Waxing Ketiak", "Lulur Scrub Badan", "Masker Badan", "Lulur + Masker"],
-  other: "Atau treatment lain?",
+  badge: ["Tulis di", "komentar"],
+  sticker: "Prikitiww!!",
   linkLabel: "Bisa cek di website",
   site: "www.nempogarut.com",
   url: "https://www.nempogarut.com/",
@@ -990,26 +991,16 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
 function AskSlide({ number }: { number: number }) {
   return (
     <article className="feed-frame" aria-label={`Slide ${number}: ${ggsAsk.title.join(" ")}`}>
-      <div className="feed-slide feed-slide--promo">
-        <img className="feed-promo-menu-art" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
+      <div className="feed-slide feed-meme" data-meme="ask">
+        <img className="feed-meme-art" src={ggsAsk.image} alt={ggsAsk.alt} width={1104} height={1472} fetchPriority="high" />
+        <img className="feed-meme-band" data-edge="top" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
         <SlideHeader chip={ggsAsk.chip} />
-        <div className="feed-promo-menu-copy">
-          <span className="feed-promo-tag">{ggsAsk.tag}</span>
-          <h2 className="feed-promo-menu-title feed-promo-ask-title feed-puffy">{ggsAsk.title.map((line) => <span key={line}>{line}</span>)}</h2>
+        <p className="feed-meme-bubble" data-tail="up">{ggsAsk.title.map((line) => <span key={line}>{line}</span>)}</p>
+        <div className="feed-meme-price">
+          <p className="feed-meme-solo feed-meme-badge"><small>{ggsAsk.badge[0]}</small> <strong>{ggsAsk.badge[1]}</strong></p>
+          <p className="feed-meme-sticker">{ggsAsk.sticker}</p>
         </div>
-        <div className="feed-promo-menu-card feed-promo-ask">
-          <p className="feed-promo-ask-lead">{ggsAsk.lead}</p>
-          <ul className="feed-promo-ask-options">
-            {ggsAsk.options.map((option, index) => (
-              <li key={option}><b>{index + 1}</b>{option}</li>
-            ))}
-          </ul>
-          <p className="feed-promo-ask-other">{ggsAsk.other}</p>
-          <a className="feed-promo-book-link" href={ggsAsk.url} target="_blank" rel="noreferrer">
-            <small>{ggsAsk.linkLabel}</small>
-            {ggsAsk.site}
-          </a>
-        </div>
+        <p className="feed-meme-note feed-meme-link">{ggsAsk.linkLabel} <b>{ggsAsk.site}</b></p>
         <SlideFooter />
       </div>
     </article>

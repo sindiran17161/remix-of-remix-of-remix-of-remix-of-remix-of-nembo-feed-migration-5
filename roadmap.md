@@ -29,3 +29,4 @@
 # Slide 24: Kalian mau treatment apa?
 - [x] Slide ajakan berisi pertanyaan, pilihan treatment promo, dan www.nempogarut.com.
 - [x] Periksa tampilan, buat gambar unduhan, uji, simpan.
+- [x] Slide 24 pakai foto meme (naik motor, dicatok, baju Pinokio); daftar pilihan treatment dihapus.
