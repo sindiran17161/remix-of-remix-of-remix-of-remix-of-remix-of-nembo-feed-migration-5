@@ -26,7 +26,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { z } from "zod";
 
 import activityBackgroundAsset from "@/assets/nempo-kegiatan-karakter-bg.jpg.asset.json";
@@ -50,6 +50,8 @@ import memeTotokAsset from "@/assets/nempo-ggs-meme-totok-masker.jpg.asset.json"
 import memePermingAsset from "@/assets/nempo-ggs-meme-perming-cowok.jpg.asset.json";
 import memeKeratinAsset from "@/assets/nempo-ggs-meme-keratin-cowok.jpg.asset.json";
 import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-cium-ketek.jpg.asset.json";
+import memeCoverSceneAsset from "@/assets/nempo-ggs-meme-sampul-adegan.mp4.asset.json";
+import memeCoverVideoAsset from "@/assets/nempo-slide-18-video.mp4.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
@@ -427,10 +429,10 @@ export const ggsBooking = {
 };
 
 /* Slides 18-27 (18 is the Sundanese cover): Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
-type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string; collab?: string[] };
+type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string; collab?: string[]; /** Moving scene shown over the still photo, which stays as its poster and fallback. */ video?: string; /** Finished video with the slide text, offered as a second download. */ videoDownload?: string };
 
 export const ggsMemes: MemeSlideData[] = [
-  { id: "sampul", tail: "up", name: "Sampul: Ahir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Cowok berwajah sama meringis mencium ketiak yang diangkat tinggi di pesta akhir tahun, tamu lain menutup hidung", headline: ["Ahir taun tong", "bau kélék, bau buuk, lur!"], offers: [], sticker: "Mantan sina kaduhung, euy!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit atuh!", collab: ["Nempo", "GGS", "Kala Muda"] },
+  { id: "sampul", tail: "up", name: "Sampul: Ahir Taun Kudu Seungit", image: memeCoverAsset.url, video: memeCoverSceneAsset.url, videoDownload: memeCoverVideoAsset.url, alt: "Cowok berwajah sama meringis mencium ketiak yang diangkat tinggi di pesta akhir tahun, tamu lain menutup hidung", headline: ["Ahir taun tong", "bau kélék, bau buuk, lur!"], offers: [], sticker: "Mantan sina kaduhung, euy!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit atuh!", collab: ["Nempo", "GGS", "Kala Muda"] },
   { id: "kado", tail: "up", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal berkostum kurcaci hijau sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
   { id: "nail-art", tail: "up", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "creambath", tail: "up", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk berhias bintang dan bola pohon Natal", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
@@ -968,7 +970,14 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
   return (
     <article className="feed-frame" aria-label={`Slide ${number}: Meme promo GGS, ${slide.name}`}>
       <div className="feed-slide feed-meme" data-meme={slide.id}>
-        <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
+        {slide.video ? (
+          <video className="feed-meme-art" poster={slide.image} aria-label={slide.alt} width={1104} height={1472} autoPlay muted loop playsInline preload="auto">
+            <source src={slide.video} type="video/mp4" />
+            <img src={slide.image} alt={slide.alt} width={1104} height={1472} />
+          </video>
+        ) : (
+          <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
+        )}
         <img className="feed-meme-band" data-edge="top" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
         <SlideHeader chip={`Promo GGS · Diskon ${ggsBooking.discount}%`} />
         {slide.collab ? (
@@ -1022,7 +1031,7 @@ function AskSlide({ number }: { number: number }) {
 
 const MEME_FIRST_SLIDE = TREATMENT_FIRST_SLIDE + ggsTreatments.length + 1;
 
-const deck = [
+const deck: { title: string; content: ReactNode; video?: string }[] = [
   { title: "Tahun Baruan, Kamu ke Mana?", content: <NewYearSlide /> },
   { title: "Open Recruitment", content: <RecruitmentSlide /> },
   { title: "Minat Utama", content: <InterestSlide /> },
@@ -1039,6 +1048,7 @@ const deck = [
   ...ggsMemes.map((slide, index) => ({
     title: `Meme GGS: ${slide.name}`,
     content: <MemeSlide slide={slide} number={MEME_FIRST_SLIDE + index} />,
+    video: slide.videoDownload,
   })),
   { title: "Kalian Mau Treatment Apa?", content: <AskSlide number={MEME_FIRST_SLIDE + ggsMemes.length} /> },
 ];
@@ -1061,6 +1071,7 @@ export function Index({ selectedSlide = 1, onSelect }: { selectedSlide?: number;
     return () => { alive = false; };
   }, [current]);
   const ready = image?.slide === current;
+  const videoUrl = deck[current - 1]?.video;
   const [saveUrl, setSaveUrl] = useState<string | null>(null);
     return (
     <main className="feed-viewer">
@@ -1076,6 +1087,7 @@ export function Index({ selectedSlide = 1, onSelect }: { selectedSlide?: number;
             if (result === "preview") setSaveUrl(slideImageUrl(current));
           });
         }}>{ready ? "Download" : "Menyiapkan…"}</button>
+        {videoUrl ? <a className="feed-download" href={videoUrl} download={`nempo-slide-${current}.mp4`}>Download video</a> : null}
       </nav>
       <section ref={stage} className="feed-stage" onTouchStart={(event) => {
         const start = event.touches[0];

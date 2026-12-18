@@ -252,6 +252,8 @@
     font: inherit;
     font-weight: 700;
   }
+  @media (max-width: 520px) { .feed-picker:has(a.feed-download) { flex-wrap: wrap; justify-content: flex-end; } }
+  a.feed-download { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
   .feed-save {
     position: fixed;
     inset: 0;
