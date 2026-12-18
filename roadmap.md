@@ -49,3 +49,6 @@
 
 # Video animasi sampul
 - [ ] Buat video animasi dari poster sampul (slide 18).
+
+# Slide meme Keratin smoothing cowok
+- [ ] Slide meme baru Keratin smoothing cowok 210.000 (sebelum slide ajakan); cek stiker harga, gambar unduhan, tes.

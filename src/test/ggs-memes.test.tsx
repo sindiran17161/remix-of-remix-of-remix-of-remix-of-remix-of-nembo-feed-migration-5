@@ -15,6 +15,7 @@ describe("GGS Christmas meme slides", () => {
       "lulur + masker": 84000,
       "totok wajah + masker": 45500,
       "perming cowok": 175000,
+      "keratin smoothing cowok": 210000,
     });
   });
 
