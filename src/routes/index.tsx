@@ -46,6 +46,7 @@ import memeCreambathAsset from "@/assets/nempo-ggs-meme-creambath.jpg.asset.json
 import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
 import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
 import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
+import memeTotokAsset from "@/assets/nempo-ggs-meme-totok-masker.jpg.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
@@ -422,7 +423,7 @@ export const ggsBooking = {
   ],
 };
 
-/* Slides 18-23: Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
+/* Slides 18-24: Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
 type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
 
 export const ggsMemes: MemeSlideData[] = [
@@ -432,9 +433,10 @@ export const ggsMemes: MemeSlideData[] = [
   { id: "massage", tail: "up", name: "Massage", image: memeMassageAsset.url, alt: "Dipijat di ranjang spa dengan wajah datar dan topi Santa mungil", headline: ["Pegel setahun,", "ilang"], offers: [{ name: "Massage", price: 63000 }], sticker: "Prikitiww!!" },
   { id: "lulur-masker", tail: "up", name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu", "kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
+  { id: "totok-masker", tail: "up", name: "Totok Wajah + Masker", image: memeTotokAsset.url, alt: "Ditotok wajahnya di ranjang facial dengan bandana Santa dan masker hijau di hidung", headline: ["Dipencet dulu,", "baru glowing"], offers: [{ name: "Totok wajah + masker", price: 45500 }], sticker: "Prikitiww!!" },
 ];
 
-/* Slide 24 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
+/* Slide 25 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
 export const ggsAsk = {
   chip: "Slide Selanjutnya",
   image: memeAskAsset.url,
@@ -966,7 +968,7 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
         <p className="feed-meme-bubble" data-tail={slide.tail}>{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
         <div className="feed-meme-price" data-offers={slide.offers.length}>
           {only ? (
-            <p className="feed-meme-solo"><small>{only.name}</small> <strong>{only.price / 1000} <em>ribu</em></strong></p>
+            <p className="feed-meme-solo"><small>{only.name}</small> <strong>{(only.price / 1000).toLocaleString("id-ID")} <em>ribu</em></strong></p>
           ) : slide.offers.length === 0 ? (
             <p className="feed-meme-solo"><small>Diskon</small> <strong>{ggsBooking.discount}%</strong></p>
           ) : (

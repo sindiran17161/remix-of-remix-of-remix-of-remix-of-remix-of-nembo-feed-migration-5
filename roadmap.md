@@ -30,3 +30,7 @@
 - [x] Slide ajakan berisi pertanyaan, pilihan treatment promo, dan www.nempogarut.com.
 - [x] Periksa tampilan, buat gambar unduhan, uji, simpan.
 - [x] Slide 24 pakai foto meme (naik motor, dicatok, baju Pinokio); daftar pilihan treatment dihapus.
+
+# Slide meme Totok wajah + masker
+- [x] Slide meme baru Totok wajah + masker 45.500 (slide 24); slide ajakan pindah ke 25.
+- [x] Teks stiker harga tidak boleh keluar lingkaran di semua slide meme (18–25); ukur dan rapikan.

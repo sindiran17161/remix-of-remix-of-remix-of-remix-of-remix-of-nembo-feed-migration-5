@@ -13,6 +13,7 @@ describe("GGS Christmas meme slides", () => {
       "lulur scrub badan": 56000,
       "masker badan": 42000,
       "lulur + masker": 84000,
+      "totok wajah + masker": 45500,
     });
   });
 });
