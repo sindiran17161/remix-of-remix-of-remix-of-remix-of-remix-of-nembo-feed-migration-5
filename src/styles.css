@@ -1527,7 +1527,8 @@
   .feed-meme-band[data-edge="top"] { mask-image: linear-gradient(to bottom, black calc(125 * var(--u)), transparent calc(200 * var(--u))); }
   .feed-meme-band[data-edge="bottom"] { mask-image: linear-gradient(to top, black calc(120 * var(--u)), transparent calc(215 * var(--u))); }
   .feed-meme > :not(.feed-meme-art, .feed-meme-band) { z-index: 1; }
-  .feed-meme p, .feed-meme ul { margin: 0; padding: 0; list-style: none; }
+  /* Zero specificity so the shared header chip and footer pills keep their own padding. */
+  :where(.feed-meme) :where(p, ul) { margin: 0; padding: 0; list-style: none; }
 
   .feed-meme-bubble {
     position: absolute;
