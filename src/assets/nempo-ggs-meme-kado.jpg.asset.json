@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "412889c9-e0f4-4ddb-9a29-18657ecf4e34",
-  "project_id": "0a7e2840-9e23-4251-9642-a9aba3a6f864",
-  "url": "/__l5e/assets-v1/412889c9-e0f4-4ddb-9a29-18657ecf4e34/nempo-ggs-meme-kado.jpg",
-  "r2_key": "a/v1/0a7e2840-9e23-4251-9642-a9aba3a6f864/412889c9-e0f4-4ddb-9a29-18657ecf4e34/nempo-ggs-meme-kado.jpg",
-  "original_filename": "nempo-ggs-meme-kado.jpg",
-  "size": 568938,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-18T16:42:40Z"
+  "created_at": "2026-12-18T16:42:40Z",
+  "original_filename": "nempo-ggs-meme-kado.jpg",
+  "project_id": "f25a22bd-12b9-4d4a-b631-b6897d4fe89f",
+  "r2_key": "a/v1/f25a22bd-12b9-4d4a-b631-b6897d4fe89f/412889c9-e0f4-4ddb-9a29-18657ecf4e34/nempo-ggs-meme-kado.jpg",
+  "size": 568938,
+  "url": "/__l5e/assets-v1/412889c9-e0f4-4ddb-9a29-18657ecf4e34/nempo-ggs-meme-kado.jpg",
+  "version": 1
 }

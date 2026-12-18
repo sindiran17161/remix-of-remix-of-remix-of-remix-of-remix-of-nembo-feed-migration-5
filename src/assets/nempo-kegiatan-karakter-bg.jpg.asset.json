@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "4a0c22dc-2489-4ec6-a413-8b19936ce8de",
-  "project_id": "0a7e2840-9e23-4251-9642-a9aba3a6f864",
-  "url": "/__l5e/assets-v1/4a0c22dc-2489-4ec6-a413-8b19936ce8de/nempo-kegiatan-karakter-bg.jpg",
-  "r2_key": "a/v1/0a7e2840-9e23-4251-9642-a9aba3a6f864/4a0c22dc-2489-4ec6-a413-8b19936ce8de/nempo-kegiatan-karakter-bg.jpg",
-  "original_filename": "nempo-kegiatan-karakter-bg.jpg",
-  "size": 139111,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-17T16:51:09Z"
+  "created_at": "2026-12-17T16:51:09Z",
+  "original_filename": "nempo-kegiatan-karakter-bg.jpg",
+  "project_id": "f25a22bd-12b9-4d4a-b631-b6897d4fe89f",
+  "r2_key": "a/v1/f25a22bd-12b9-4d4a-b631-b6897d4fe89f/4a0c22dc-2489-4ec6-a413-8b19936ce8de/nempo-kegiatan-karakter-bg.jpg",
+  "size": 139111,
+  "url": "/__l5e/assets-v1/4a0c22dc-2489-4ec6-a413-8b19936ce8de/nempo-kegiatan-karakter-bg.jpg",
+  "version": 1
 }

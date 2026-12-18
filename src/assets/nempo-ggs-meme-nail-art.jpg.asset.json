@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "f47827ca-befa-464c-baed-f43e6a5844de",
-  "project_id": "0a7e2840-9e23-4251-9642-a9aba3a6f864",
-  "url": "/__l5e/assets-v1/f47827ca-befa-464c-baed-f43e6a5844de/nempo-ggs-meme-nail-art.jpg",
-  "r2_key": "a/v1/0a7e2840-9e23-4251-9642-a9aba3a6f864/f47827ca-befa-464c-baed-f43e6a5844de/nempo-ggs-meme-nail-art.jpg",
-  "original_filename": "nempo-ggs-meme-nail-art.jpg",
-  "size": 469110,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-18T16:42:40Z"
+  "created_at": "2026-12-18T16:42:40Z",
+  "original_filename": "nempo-ggs-meme-nail-art.jpg",
+  "project_id": "f25a22bd-12b9-4d4a-b631-b6897d4fe89f",
+  "r2_key": "a/v1/f25a22bd-12b9-4d4a-b631-b6897d4fe89f/f47827ca-befa-464c-baed-f43e6a5844de/nempo-ggs-meme-nail-art.jpg",
+  "size": 469110,
+  "url": "/__l5e/assets-v1/f47827ca-befa-464c-baed-f43e6a5844de/nempo-ggs-meme-nail-art.jpg",
+  "version": 1
 }
