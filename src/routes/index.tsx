@@ -947,6 +947,8 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
     <article className="feed-frame" aria-label={`Slide ${number}: Meme promo GGS, ${slide.name}`}>
       <div className="feed-slide feed-meme" data-meme={slide.id}>
         <img className="feed-meme-art" src={slide.image} alt={slide.alt} width={1104} height={1472} fetchPriority="high" />
+        <img className="feed-meme-band" data-edge="top" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
+        <img className="feed-meme-band" data-edge="bottom" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
         <SlideHeader chip={`Promo GGS · Diskon ${ggsBooking.discount}%`} />
         <p className="feed-meme-bubble" data-tail={slide.tail}>{slide.headline.map((line) => <span key={line}>{line}</span>)}</p>
         <div className="feed-meme-price" data-offers={slide.offers.length}>
