@@ -25,3 +25,7 @@
 - [x] Kalimat lucu di balon ucapan dekat wajah, harga di stiker bulat di pojok.
 - [x] Kepala dan kaki slide meme sama dengan slide lain.
 - [x] Periksa tampilan, perbarui gambar unduhan, uji, simpan.
+
+# Slide 24: Kalian mau treatment apa?
+- [x] Slide ajakan berisi pertanyaan, pilihan treatment promo, dan www.nempogarut.com.
+- [x] Periksa tampilan, buat gambar unduhan, uji, simpan.

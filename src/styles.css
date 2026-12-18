@@ -1518,6 +1518,35 @@
   .feed-promo-book-contacts strong { font-family: var(--font-display, inherit); font-size: calc(28 * var(--u)); }
   .feed-promo-book-contacts strong small { font-family: var(--font-brand); font-size: calc(19 * var(--u)); font-weight: 600; }
 
+  /* Ask slide (slide 24): question title over two lines, numbered treatment choices, site link. */
+  .feed-promo-ask-title { display: grid; font-size: calc(92 * var(--u)); line-height: 1.02; }
+  .feed-promo-ask { top: calc(486 * var(--u)); justify-content: space-between; gap: calc(20 * var(--u)); padding: calc(34 * var(--u)) calc(38 * var(--u)); }
+  .feed-promo-ask p, .feed-promo-ask ul { margin: 0; padding: 0; list-style: none; }
+  .feed-promo-ask-lead { font-family: var(--font-brand); font-size: calc(27 * var(--u)); font-weight: 600; line-height: 1.35; }
+  .feed-promo-ask-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16 * var(--u)); }
+  .feed-promo-ask-options li {
+    display: grid;
+    grid-template-columns: calc(54 * var(--u)) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(16 * var(--u));
+    padding: calc(13 * var(--u)) calc(18 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: white;
+    border: calc(2.5 * var(--u)) solid var(--promo-gold);
+    font-size: calc(33 * var(--u));
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .feed-promo-ask-options b {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--promo-gold), var(--promo-gold-deep));
+    font-size: calc(28 * var(--u));
+  }
+  .feed-promo-ask-other { font-size: calc(34 * var(--u)); font-weight: 700; text-align: center; color: var(--promo-red); }
+
   /* Meme posters (GGS Christmas campaign): full-bleed photo, shared header and footer, comic speech bubble by the face, round price sticker in a corner. Scoped to .feed-meme-*. */
   .feed-meme { --ink: color-mix(in oklab, var(--promo-red-deep) 30%, black); }
   /* Photo sits a little lower so hats clear the header band; the footer band hides the overhang. */

@@ -433,6 +433,19 @@ export const ggsMemes: MemeSlideData[] = [
   { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak dengan baju Santa", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
 ];
 
+/* Slide 24 (ajakan): tanya treatment pilihan pengikut, arahkan ke situs. Pilihan diambil dari daftar harga promo. */
+export const ggsAsk = {
+  chip: "Slide Selanjutnya",
+  tag: "Tulis di kolom komentar",
+  title: ["Kalian mau", "treatment apa?"],
+  lead: "Pilih satu, tulis di komentar. Yang paling banyak diminta kami bahas di slide berikutnya.",
+  options: ["Nail Art", "Menipedi", "Creambath", "Massage", "Waxing Ketiak", "Lulur Scrub Badan", "Masker Badan", "Lulur + Masker"],
+  other: "Atau treatment lain?",
+  linkLabel: "Bisa cek di website",
+  site: "www.nempogarut.com",
+  url: "https://www.nempogarut.com/",
+};
+
 function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
@@ -974,6 +987,35 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
   );
 }
 
+function AskSlide({ number }: { number: number }) {
+  return (
+    <article className="feed-frame" aria-label={`Slide ${number}: ${ggsAsk.title.join(" ")}`}>
+      <div className="feed-slide feed-slide--promo">
+        <img className="feed-promo-menu-art" src={promoBackgroundAsset.url} alt="" width={2208} height={2944} decoding="async" />
+        <SlideHeader chip={ggsAsk.chip} />
+        <div className="feed-promo-menu-copy">
+          <span className="feed-promo-tag">{ggsAsk.tag}</span>
+          <h2 className="feed-promo-menu-title feed-promo-ask-title feed-puffy">{ggsAsk.title.map((line) => <span key={line}>{line}</span>)}</h2>
+        </div>
+        <div className="feed-promo-menu-card feed-promo-ask">
+          <p className="feed-promo-ask-lead">{ggsAsk.lead}</p>
+          <ul className="feed-promo-ask-options">
+            {ggsAsk.options.map((option, index) => (
+              <li key={option}><b>{index + 1}</b>{option}</li>
+            ))}
+          </ul>
+          <p className="feed-promo-ask-other">{ggsAsk.other}</p>
+          <a className="feed-promo-book-link" href={ggsAsk.url} target="_blank" rel="noreferrer">
+            <small>{ggsAsk.linkLabel}</small>
+            {ggsAsk.site}
+          </a>
+        </div>
+        <SlideFooter />
+      </div>
+    </article>
+  );
+}
+
 const MEME_FIRST_SLIDE = TREATMENT_FIRST_SLIDE + ggsTreatments.length + 1;
 
 const deck = [
@@ -994,6 +1036,7 @@ const deck = [
     title: `Meme GGS: ${slide.name}`,
     content: <MemeSlide slide={slide} number={MEME_FIRST_SLIDE + index} />,
   })),
+  { title: "Kalian Mau Treatment Apa?", content: <AskSlide number={MEME_FIRST_SLIDE + ggsMemes.length} /> },
 ];
 
 function FeedPage() {
