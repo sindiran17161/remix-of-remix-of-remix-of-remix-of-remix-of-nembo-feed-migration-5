@@ -47,6 +47,7 @@ import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
 import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
 import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
 import memeTotokAsset from "@/assets/nempo-ggs-meme-totok-masker.jpg.asset.json";
+import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-seungit.jpg.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
@@ -423,10 +424,11 @@ export const ggsBooking = {
   ],
 };
 
-/* Slides 18-24: Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
-type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string };
+/* Slides 18-25 (18 is the Sundanese cover): Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
+type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string };
 
 export const ggsMemes: MemeSlideData[] = [
+  { id: "sampul", tail: "up", name: "Sampul: Akhir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Kaget mencium bau ketiak dan rambut sendiri di pesta akhir tahun, tamu lain menutup hidung", headline: ["Akhir taun ulah", "bau kélék, bau buuk!"], offers: [], sticker: "Mantan sina kaduhung!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit" },
   { id: "kado", tail: "up", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
   { id: "nail-art", tail: "up", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "creambath", tail: "up", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
@@ -436,7 +438,7 @@ export const ggsMemes: MemeSlideData[] = [
   { id: "totok-masker", tail: "up", name: "Totok Wajah + Masker", image: memeTotokAsset.url, alt: "Ditotok wajahnya di ranjang facial dengan bandana Santa dan masker hijau di hidung", headline: ["Dipencet dulu,", "baru glowing"], offers: [{ name: "Totok wajah + masker", price: 45500 }], sticker: "Prikitiww!!" },
 ];
 
-/* Slide 25 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
+/* Slide 26 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
 export const ggsAsk = {
   chip: "Slide Selanjutnya",
   image: memeAskAsset.url,
@@ -983,7 +985,7 @@ function MemeSlide({ slide, number }: { slide: MemeSlideData; number: number }) 
           )}
           <p className="feed-meme-sticker">{slide.sticker}</p>
         </div>
-        <p className="feed-meme-note">Sudah diskon {ggsBooking.discount}% · Kode {ggsBooking.code} · s.d. {ggsPromo.until}</p>
+        <p className="feed-meme-note">{slide.note ?? `Sudah diskon ${ggsBooking.discount}% · Kode ${ggsBooking.code} · s.d. ${ggsPromo.until}`}</p>
         <SlideFooter />
       </div>
     </article>

@@ -34,3 +34,6 @@
 # Slide meme Totok wajah + masker
 - [x] Slide meme baru Totok wajah + masker 45.500 (slide 24); slide ajakan pindah ke 25.
 - [x] Teks stiker harga tidak boleh keluar lingkaran di semua slide meme (18–25); ukur dan rapikan.
+
+# Sampul meme bahasa Sunda
+- [x] Sampul meme (bahasa Sunda, slide 18): bau badan/bau rambut akhir tahun; ketemu pacar, keluarga, teman harus wangi; ketemu mantan biar nyesel.

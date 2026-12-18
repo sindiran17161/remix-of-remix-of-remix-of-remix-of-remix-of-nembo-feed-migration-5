@@ -1567,6 +1567,8 @@
     border-color: var(--ink) transparent transparent var(--ink);
   }
   /* Bubbles sit in the lower third beside the price sticker, tail pointing up at the face, so the header zone stays clear. */
+  [data-meme="sampul"] .feed-meme-bubble { top: calc(940 * var(--u)); left: calc(40 * var(--u)); font-size: calc(42 * var(--u)); --tail-x: 60%; }
+  [data-meme="sampul"] .feed-meme-sticker { white-space: nowrap; font-size: calc(40 * var(--u)); }
   [data-meme="kado"] .feed-meme-bubble { top: calc(930 * var(--u)); left: calc(40 * var(--u)); font-size: calc(38 * var(--u)); --tail-x: 62%; }
   [data-meme="nail-art"] .feed-meme-bubble { top: calc(985 * var(--u)); left: calc(44 * var(--u)); --tail-x: 66%; }
   [data-meme="creambath"] .feed-meme-bubble { top: calc(985 * var(--u)); left: calc(40 * var(--u)); font-size: calc(40 * var(--u)); --tail-x: 68%; }
@@ -1577,7 +1579,7 @@
   [data-meme="totok-masker"] .feed-meme-solo small { font-size: calc(32 * var(--u)); }
   [data-meme="waxing"] .feed-meme-bubble { top: calc(900 * var(--u)); left: calc(44 * var(--u)); --tail-x: 68%; }
 
-  /* Ask slide (slide 25): question in the bubble, "comment" badge, site link in the note pill. */
+  /* Ask slide (slide 26): question in the bubble, "comment" badge, site link in the note pill. */
   [data-meme="ask"] .feed-meme-bubble { top: calc(920 * var(--u)); left: calc(40 * var(--u)); font-size: calc(46 * var(--u)); --tail-x: 64%; }
   .feed-meme-solo.feed-meme-badge strong { font-size: calc(54 * var(--u)); line-height: 1; }
   .feed-meme-link { font-size: calc(24 * var(--u)); }
