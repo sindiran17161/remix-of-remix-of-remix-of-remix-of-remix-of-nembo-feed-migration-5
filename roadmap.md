@@ -43,3 +43,9 @@
 
 # Label atas slide ajakan
 - [x] Ganti tulisan "Slide Selanjutnya" di kanan atas slide 26.
+
+# Slide meme Perming cowok
+- [x] Slide meme baru Perming cowok 175.000 (sebelum slide ajakan); cek stiker harga, gambar unduhan, tes.
+
+# Video animasi sampul
+- [ ] Buat video animasi dari poster sampul (slide 18).

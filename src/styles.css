@@ -1577,6 +1577,8 @@
   [data-meme="totok-masker"] .feed-meme-bubble { top: calc(960 * var(--u)); left: calc(40 * var(--u)); font-size: calc(40 * var(--u)); --tail-x: 62%; }
   [data-meme="totok-masker"] .feed-meme-solo strong { font-size: calc(112 * var(--u)); gap: calc(12 * var(--u)); }
   [data-meme="totok-masker"] .feed-meme-solo small { font-size: calc(32 * var(--u)); }
+  [data-meme="perming-cowok"] .feed-meme-bubble { top: calc(960 * var(--u)); left: calc(40 * var(--u)); font-size: calc(40 * var(--u)); --tail-x: 62%; }
+  [data-meme="perming-cowok"] .feed-meme-solo strong { font-size: calc(118 * var(--u)); }
   [data-meme="waxing"] .feed-meme-bubble { top: calc(900 * var(--u)); left: calc(44 * var(--u)); --tail-x: 68%; }
 
   /* Ask slide (slide 26): question in the bubble, "comment" badge, site link in the note pill. */

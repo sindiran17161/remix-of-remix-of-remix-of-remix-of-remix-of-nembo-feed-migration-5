@@ -47,6 +47,7 @@ import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
 import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
 import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
 import memeTotokAsset from "@/assets/nempo-ggs-meme-totok-masker.jpg.asset.json";
+import memePermingAsset from "@/assets/nempo-ggs-meme-perming-cowok.jpg.asset.json";
 import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-cium-ketek.jpg.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
@@ -424,7 +425,7 @@ export const ggsBooking = {
   ],
 };
 
-/* Slides 18-25 (18 is the Sundanese cover): Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
+/* Slides 18-26 (18 is the Sundanese cover): Christmas meme posters for the GGS campaign. headline is the speech bubble, one entry per line. Prices are the final price after the 30% discount. */
 type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string; collab?: string[] };
 
 export const ggsMemes: MemeSlideData[] = [
@@ -436,9 +437,10 @@ export const ggsMemes: MemeSlideData[] = [
   { id: "lulur-masker", tail: "up", name: "Lulur & Masker", image: memeBodyAsset.url, alt: "Menunggu masker badan kering sambil pakai bando rusa", headline: ["Nunggu", "kinclong"], offers: [{ name: "Lulur scrub badan", price: 56000 }, { name: "Masker badan", price: 42000 }, { name: "Lulur + masker", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "waxing", tail: "up", name: "Waxing Ketiak", image: memeWaxingAsset.url, alt: "Kaget sebelum waxing ketiak berkostum malaikat Natal dengan lingkaran emas dan sayap", headline: ["Kagetnya", "sebentar"], offers: [{ name: "Waxing ketiak", price: 35000 }], sticker: "Booking sekarang!" },
   { id: "totok-masker", tail: "up", name: "Totok Wajah + Masker", image: memeTotokAsset.url, alt: "Ditotok wajahnya di ranjang facial dengan topi manusia salju, syal belang dan masker hijau di hidung", headline: ["Dipencet dulu,", "baru glowing"], offers: [{ name: "Totok wajah + masker", price: 45500 }], sticker: "Prikitiww!!" },
+  { id: "perming-cowok", tail: "up", name: "Perming Cowok", image: memePermingAsset.url, alt: "Cowok diperming di barbershop dengan rol rambut warna permen Natal dan kalung lampu hias", headline: ["Keriting dulu,", "ganteng kemudian"], offers: [{ name: "Perming cowok", price: 175000 }], sticker: "Prikitiww!!" },
 ];
 
-/* Slide 26 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
+/* Slide 27 (ajakan): foto meme dengan pertanyaan di balon ucapan, arahkan ke situs. */
 export const ggsAsk = {
   chip: `Promo GGS · Diskon ${ggsBooking.discount}%`,
   image: memeAskAsset.url,
