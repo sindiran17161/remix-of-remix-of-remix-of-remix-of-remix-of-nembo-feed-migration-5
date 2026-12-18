@@ -47,7 +47,7 @@ import memeMassageAsset from "@/assets/nempo-ggs-meme-massage.jpg.asset.json";
 import memeBodyAsset from "@/assets/nempo-ggs-meme-lulur-masker.jpg.asset.json";
 import memeWaxingAsset from "@/assets/nempo-ggs-meme-waxing.jpg.asset.json";
 import memeTotokAsset from "@/assets/nempo-ggs-meme-totok-masker.jpg.asset.json";
-import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-seungit.jpg.asset.json";
+import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-cium-ketek.jpg.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
@@ -428,7 +428,7 @@ export const ggsBooking = {
 type MemeSlideData = { id: string; tail: "down" | "up"; name: string; image: string; alt: string; headline: string[]; offers: { name: string; price: number }[]; sticker: string; note?: string; collab?: string[] };
 
 export const ggsMemes: MemeSlideData[] = [
-  { id: "sampul", tail: "up", name: "Sampul: Akhir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Kaget mencium bau ketiak dan rambut sendiri di pesta akhir tahun, tamu lain menutup hidung", headline: ["Akhir taun ulah", "bau kélék, bau buuk!"], offers: [], sticker: "Mantan sina kaduhung!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit", collab: ["Nempo", "GGS", "Kala Muda"] },
+  { id: "sampul", tail: "up", name: "Sampul: Akhir Taun Kudu Seungit", image: memeCoverAsset.url, alt: "Cowok berwajah sama meringis mencium ketiak yang diangkat tinggi di pesta akhir tahun, tamu lain menutup hidung", headline: ["Akhir taun ulah", "bau kélék, bau buuk!"], offers: [], sticker: "Mantan sina kaduhung!", note: "Panggih kabogoh, kulawarga, babaturan kudu seungit", collab: ["Nempo", "GGS", "Kala Muda"] },
   { id: "kado", tail: "up", name: "Kado Akhir Tahun", image: memeGiftAsset.url, alt: "Muncul dari kotak kado Natal sambil pose dua jari", headline: ["Kado akhir tahun:", "glow up di GGS"], offers: [], sticker: "Prikitiww!!" },
   { id: "nail-art", tail: "up", name: "Nail Art & Menipedi", image: memeNailAsset.url, alt: "Pamer kuku nail art Natal dengan topi Santa mungil", headline: ["Kuku siap", "Natalan"], offers: [{ name: "Nail art", price: 35000 }, { name: "Menipedi", price: 84000 }], sticker: "Prikitiww!!" },
   { id: "creambath", tail: "up", name: "Creambath", image: memeCreambathAsset.url, alt: "Creambath dengan krim menumpuk dan topi Santa mungil", headline: ["Kepala", "adem dulu"], offers: [{ name: "Creambath", price: 56000 }], sticker: "Prikitiww!!" },
