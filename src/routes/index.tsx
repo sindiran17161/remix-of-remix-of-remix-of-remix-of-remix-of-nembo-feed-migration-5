@@ -53,11 +53,21 @@ import memeCoverAsset from "@/assets/nempo-ggs-meme-sampul-cium-ketek.jpg.asset.
 import memeCoverSceneAsset from "@/assets/nempo-ggs-meme-sampul-adegan.mp4.asset.json";
 import memeCoverVideoAsset from "@/assets/nempo-slide-18-video.mp4.asset.json";
 import memeAskAsset from "@/assets/nempo-ggs-meme-motor-catok.jpg.asset.json";
+import newYearBackground from "@/assets/newyear-celebration.jpg.asset.json";
+import newYearRadjata from "@/assets/newyear-radjata.png.asset.json";
+import newYearDuo from "@/assets/newyear-duo.png.asset.json";
+import newYearSinger from "@/assets/newyear-singer.png.asset.json";
+import newYearMc from "@/assets/newyear-mc.png.asset.json";
+import newYearDj from "@/assets/newyear-dj.png.asset.json";
+import newYearSaduli from "@/assets/newyear-saduli.png.asset.json";
+import newYearRadjataLogo from "@/assets/newyear-radjata-logo.png.asset.json";
+import newYearSaduliLogo from "@/assets/newyear-saduli-logo.png.asset.json";
+import newYearGscLogo from "@/assets/newyear-gsc-logo.jpg.asset.json";
 const kopdarBackgroundUrl = "/nempo-kopdar-pastel-bg.jpg";
 
 const TITLE = "Tahun Baruan, Kamu ke Mana? — Nempo.id";
 const DESCRIPTION =
-  "Feed Nempo.id Creative Company: rekrutmen Nempo Community, pendaftaran, Kopdar Wilayah Januari 2027, promo GGS Hair Studio, dan daftar treatment GGS.";
+  "Feed Nempo.id: New Year di Good Story Cafe bersama RADJATA, Saduli Ragap, DJ dan MC; Nempo Community serta promo GGS Hair Studio.";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ slide: z.number().int().optional() }),
@@ -1031,6 +1041,45 @@ function AskSlide({ number }: { number: number }) {
 
 const MEME_FIRST_SLIDE = TREATMENT_FIRST_SLIDE + ggsTreatments.length + 1;
 
+const newYearEvent = {
+  title: "New Year",
+  subtitle: "Celebration",
+  year: "2027",
+  dj: "DJ Dityar",
+  mc: "MC",
+  group: "Saduli Ragap",
+  venue: "Good Story Cafe",
+  address: "Jl. Sudirman Copong No. 11 · Garut",
+  contact: "08211612930",
+};
+
+function CelebrationSlide({ number }: { number: number }) {
+  const e = newYearEvent;
+  return (
+    <article className="feed-frame" aria-label={`Slide ${number}: New Year GSC bersama RADJATA dan Saduli Ragap`}>
+      <div className="feed-slide feed-celebration">
+        <img className="feed-bg" src={newYearBackground.url} alt="" width={1104} height={1472} fetchPriority="high" />
+        <header className="feed-celebration-header">
+          <span className="feed-celebration-brand"><img src={logoAsset.url} alt="Nempo" width={72} height={72} /><span><b>NEMPO.ID</b><small>× Kala Muda</small></span></span>
+          <img className="feed-celebration-gsc" src={newYearGscLogo.url} alt="Good Story Cafe" width={100} height={100} />
+        </header>
+        <div className="feed-celebration-heading"><p>ONE NIGHT. A NEW CHAPTER.</p><h2>{e.title}<span>{e.subtitle}</span></h2><strong>{e.year}</strong></div>
+        <div className="feed-celebration-cast">
+          <img className="feed-celebration-mc" src={newYearMc.url} alt="MC mengenakan setelan krem" width={552} height={1559} />
+          <img className="feed-celebration-dj" src={newYearDj.url} alt="DJ Dityar dari poster referensi" width={540} height={1046} />
+          <img className="feed-celebration-duo" src={newYearDuo.url} alt="Dua talent dengan setelan hitam" width={798} height={959} />
+          <img className="feed-celebration-singer" src={newYearSinger.url} alt="Talent perempuan duduk di stool" width={663} height={1193} />
+          <img className="feed-celebration-radjata" src={newYearRadjata.url} alt="RADJATA memakai jaket hitam dan kacamata" width={516} height={1055} />
+        </div>
+        <div className="feed-celebration-radjata-name"><small>SPECIAL PERFORMANCE</small><img src={newYearRadjataLogo.url} alt="RADJATA" width={808} height={115} /></div>
+        <div className="feed-celebration-lineup"><span>{e.mc}</span><i>✦</i><span>{e.dj}</span><i>✦</i><span>Live Performance</span></div>
+        <section className="feed-celebration-saduli"><img className="feed-celebration-group" src={newYearSaduli.url} alt="Para pengisi Saduli Ragap dari poster GitHub" width={1068} height={1529} /><div><small>BAJIDORAN & LIVE ENTERTAINMENT</small><h3>{e.group}</h3><p>Kendang Jaipong · Penari Bajidor · DJ Set</p></div><img className="feed-celebration-saduli-logo" src={newYearSaduliLogo.url} alt="Saduli Ragap Entertainment" width={1596} height={1211} /></section>
+        <footer className="feed-celebration-footer"><b>{e.venue}</b><p>{e.address}</p><span>Info & reservasi · {e.contact}</span><small>@nempo.id</small></footer>
+      </div>
+    </article>
+  );
+}
+
 const deck: { title: string; content: ReactNode; video?: string }[] = [
   { title: "Tahun Baruan, Kamu ke Mana?", content: <NewYearSlide /> },
   { title: "Open Recruitment", content: <RecruitmentSlide /> },
@@ -1051,6 +1100,7 @@ const deck: { title: string; content: ReactNode; video?: string }[] = [
     video: slide.videoDownload,
   })),
   { title: "Kalian Mau Treatment Apa?", content: <AskSlide number={MEME_FIRST_SLIDE + ggsMemes.length} /> },
+  { title: "New Year Celebration · GSC", content: <CelebrationSlide number={MEME_FIRST_SLIDE + ggsMemes.length + 1} /> },
 ];
 
 function FeedPage() {

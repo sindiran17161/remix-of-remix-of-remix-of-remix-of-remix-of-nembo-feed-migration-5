@@ -52,3 +52,7 @@
 
 # Slide meme Keratin smoothing cowok
 - [x] Slide meme baru Keratin smoothing cowok 210.000 (sebelum slide ajakan); cek stiker harga, gambar unduhan, tes.
+
+# Poster New Year GSC
+- [ ] Tambahkan slide baru dengan MC, DJ Dityar, Saduli Ragap, dan tambahan RADJATA; foto asli, tanpa tanggal acara lama.
+- [ ] Periksa tampilan dan unduhan gambar resolusi penuh, lalu simpan perubahan.
